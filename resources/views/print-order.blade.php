@@ -63,7 +63,7 @@
                 <div class="header-title">DAFTAR PESANAN</div>
                 <table class="info-table">
                     <tr><td class="col-label">PEMESAN</td><td class="col-colon">:</td><td>{{ strtoupper($order->nama_pemesan) }}</td></tr>
-                    <tr><td class="col-label">MOBILE PHONE</td><td class="col-colon">:</td><td>-</td></tr>
+                    <tr><td class="col-label">MOBILE PHONE</td><td class="col-colon">:</td><td>{{ $order->nomer_hp ?? '-' }}</td></tr>
                     <tr><td class="col-label">ACARA TANGGAL</td><td class="col-colon">:</td><td>{{ strtoupper(\Carbon\Carbon::parse($order->tanggal_acara)->translatedFormat('l, d F Y')) }}</td></tr>
                     <tr><td class="col-label">TEMPAT ACARA</td><td class="col-colon">:</td><td>: ( {{ $order->tempat_acara }} )</td></tr>
                     <tr><td colspan="3" style="height: 10px;"></td></tr>

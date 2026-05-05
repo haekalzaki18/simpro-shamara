@@ -2,73 +2,83 @@
 
 namespace App\Filament\Resources\Products;
 
-use App\Filament\Resources\Products\Pages\CreateProduct;
-use App\Filament\Resources\Products\Pages\EditProduct;
-use App\Filament\Resources\Products\Pages\ListProducts;
-use App\Filament\Resources\Products\Schemas\ProductForm;
-use App\Filament\Resources\Products\Tables\ProductsTable;
+use App\Filament\Resources\Products\Pages;
 use App\Models\Product;
-use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    public static function form(\Filament\Schemas\Schema $schema): \Filament\Schemas\Schema
+    protected static ?string $navigationLabel = 'Produk';
+
+    public static function form(Schema $schema): Schema
     {
         return $schema
             ->components([
-                
                 \Filament\Forms\Components\TextInput::make('name')
+                    ->label('Nama Produk')
                     ->required(),
 
+                \Filament\Forms\Components\TextInput::make('price')
+                    ->label('Harga Jual')
+                    ->numeric()
+                    ->required()
+                    ->prefix('IDR'),
+                
+                \Filament\Forms\Components\Textarea::make('deskripsi')
+                    ->label('Detail Isi Produk')
+                    ->placeholder('Contoh: Nasi Putih, Ayam Bakar, Sambal, Lalapan, Buah')
+                    ->rows(3)
+                    ->columnSpanFull(),
+
+                \Filament\Forms\Components\Repeater::make('materialProducts')
+                    ->relationship('materialProducts')
+                    ->schema([
+                        \Filament\Forms\Components\Select::make('material_id')
+                            ->label('Pilih Bahan Baku')
+                            ->options(\App\Models\Material::pluck('name', 'id'))
+                            ->required()
+                            ->searchable()
+                            ->preload(),
+
+                        \Filament\Forms\Components\TextInput::make('quantity')
+                            ->label('Kebutuhan per Porsi')
+                            ->numeric()
+                            ->required()
+                            ->step(0.0001),
+                    ])
+                    ->label('Daftar Resep Bahan Baku')
+                    ->createItemButtonLabel('+ Tambah Bahan ke Resep'),
             ]);
     }
 
-    public static function table(\Filament\Tables\Table $table): \Filament\Tables\Table
+    public static function table(Table $table): Table
     {
         return $table
             ->columns([
                 \Filament\Tables\Columns\TextColumn::make('name')
                     ->label('Nama Produk')
-                    ->searchable()
-                    ->sortable(),
-
+                    ->searchable(),
+                    
                 \Filament\Tables\Columns\TextColumn::make('price')
-                    ->label('Harga Jual')
-                    ->money('idr') // Otomatis mengubah angka jadi format Rp
-                    ->sortable(),
-            ])
-            ->filters([
-                
+                    ->label('Harga')
+                    ->money('IDR'),
             ])
             ->actions([
-             
-            ])
-            ->bulkActions([
-                
             ]);
-    }
-
-    public static function getRelations(): array
-    {
-        return [
-            //
-        ];
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => ListProducts::route('/'),
-            'create' => CreateProduct::route('/create'),
-            'edit' => EditProduct::route('/{record}/edit'),
+            'index' => Pages\ListProducts::route('/'),
+            'create' => Pages\CreateProduct::route('/create'),
+            'edit' => Pages\EditProduct::route('/{record}/edit'),
         ];
     }
 }
