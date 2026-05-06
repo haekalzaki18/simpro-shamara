@@ -12,6 +12,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Navigation\NavigationGroup;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -29,11 +30,28 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
-            ->registration(CustomRegister::class)
+            //->registration(CustomRegister::class)
             ->passwordReset()
+            ->brandName('')
+            ->brandName('')
+            ->brandLogo(asset('images/logo_shamara.png'))
+            ->brandLogoHeight('4 rem')
+            ->defaultThemeMode(\Filament\Enums\ThemeMode::Light)
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#0f670b'),
+                'gray'    => Color::hex('#6b7280'),  
+            ])
+            ->navigationGroups([
+                NavigationGroup::make('Produksi'),
+                             
+                NavigationGroup::make('Keuangan')
+                    ->collapsed(),
+                NavigationGroup::make('Market')
+                    ->collapsed(),
+                NavigationGroup::make('Filament Shield')
+                    ->collapsed(),
             ])
             ->discoverResources(
                 in: app_path('Filament/Resources'),
@@ -52,7 +70,7 @@ class AdminPanelProvider extends PanelProvider
             )
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
+               
             ])
             ->middleware([
                 EncryptCookies::class,

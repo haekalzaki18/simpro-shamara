@@ -1,0 +1,87 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+
+/* Sidebar */
+.fi-sidebar {
+    background-color: #ffffff !important;
+    border-right: 1px solid #e5e7eb !important;
+}
+
+.fi-sidebar-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Nav items */
+.fi-sidebar-item-button {
+    color: #1a1a1a !important;
+}
+
+.fi-sidebar-item-button:hover {
+    background-color: #f0f7f0 !important;
+    color: #0f670b !important;
+}
+
+.fi-sidebar-item-button.fi-active {
+    background-color: #0f670b !important;
+    color: #ffffff !important;
+}
+
+/* Group labels */
+.fi-sidebar-group-label {
+    color: #9ca3af !important;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+}
+
+/* Topbar */
+.fi-topbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Main content */
+.fi-main {
+    background-color: #f9fafb !important;
+}
+
+/* Brand name */
+.fi-sidebar-brand {
+    font-family: Georgia, serif !important;
+    letter-spacing: 0.05em !important;
+    color: #0f670b !important;
+}
+/* Force brand name visible */
+.fi-sidebar-header a,
+.fi-sidebar-header span,
+.fi-logo {
+    color: #0f670b !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+/* Latar Belakang Halaman Login & Register */
+.fi-simple-layout {
+    /* Pastikan Komandan menyimpan foto background di folder public/images/bg-catering.jpg */
+    background-image: url('/images/bg-catering.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Efek Glassmorphism (Kaca Transparan) pada Kotak Form */
+.fi-simple-main-ctn > section {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Warna Hijau Tua Khas Dapur Shamara untuk Tombol Submit */
+.fi-btn-primary {
+    background-color: #004d00 !important; /* Hijau gelap */
+    color: white !important;
+    border-radius: 9999px !important; /* Membuat tombol lonjong/rounded-full */
+}
