@@ -16,12 +16,4 @@ class ListCashFlows extends ListRecords
             Actions\CreateAction::make(),
         ];
     }
-
-    // --- KODE INI YANG MEMANGGIL 3 KOTAK AJAIB KE ATAS TABEL ---
-    protected function getHeaderWidgets(): array
-    {
-        return [
-            \App\Filament\Resources\CashFlows\Widgets\CashFlowStats::class,
-        ];
-    }
 }

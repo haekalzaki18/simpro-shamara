@@ -2,40 +2,43 @@
 
 namespace App\Filament\Pages\Auth;
 
+use Filament\Auth\Pages\Register;
 use Filament\Forms\Components\Select;
-use Illuminate\Database\Eloquent\Model;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Schema;
 use Spatie\Permission\Models\Role;
+use Illuminate\Database\Eloquent\Model;
 
-// Kita panggil langsung dari akarnya agar tidak ada alasan "Not Found"
-class CustomRegister extends \Filament\Pages\Auth\Register 
+class CustomRegister extends Register
 {
-    protected function getForms(): array
+    public function form(Schema $schema): Schema
     {
-        return [
-            'form' => $this->form(
-                $this->makeForm()
-                    ->schema([
-                        $this->getNameFormComponent(),
-                        $this->getEmailFormComponent(),
-                        $this->getPasswordFormComponent(),
-                        $this->getPasswordConfirmationFormComponent(),
-                        
-                        Select::make('role')
-                            ->label('Pilih Jabatan')
-                            ->options(Role::where('name', '!=', 'super_admin')->pluck('name', 'name'))
-                            ->required(),
-                    ])
-                    ->statePath('data'),
-            ),
-        ];
+        return $schema
+            ->components([
+                $this->getNameFormComponent(),
+                $this->getEmailFormComponent(),
+                $this->getPasswordFormComponent(),
+                $this->getPasswordConfirmationFormComponent(),
+
+                Select::make('role')
+                    ->label('Pilih Jabatan')
+                    ->options(
+                        Role::whereNotIn('name', ['super_admin'])
+                            ->pluck('name', 'name')
+                            ->toArray()
+                    )
+                    ->required(),
+            ]);
     }
 
     protected function handleRegistration(array $data): Model
     {
         $roleName = $data['role'];
         unset($data['role']);
+
         $user = parent::handleRegistration($data);
         $user->assignRole($roleName);
+
         return $user;
     }
 }
