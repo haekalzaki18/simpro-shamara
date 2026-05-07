@@ -21,11 +21,24 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Support\Facades\FilamentView;  // ← TAMBAH INI
+use Illuminate\Support\Facades\Blade;       // ← TAMBAH INI
 
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        FilamentView::registerRenderHook(
+            'panels::head.end',
+            fn () => Blade::render('<style>
+                html body img.fi-logo {
+                    height: 8rem !important;
+                    width: auto !important;
+                    max-width: none !important;
+                }
+            </style>'),
+        );
+        
         return $panel
             ->default()
             ->id('admin')
@@ -37,7 +50,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('')
             ->brandName('')
             ->brandLogo(asset('images/logo_shamara.png'))
-            ->brandLogoHeight('4 rem')
+            ->brandLogoHeight('8rem')
             ->defaultThemeMode(\Filament\Enums\ThemeMode::Light)
             ->colors([
                 'primary' => Color::hex('#0f670b'),

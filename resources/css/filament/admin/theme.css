@@ -1,7 +1,7 @@
 @import '/vendor/filament/filament/resources/css/theme.css';
 
 /* ============================================
-   LOGIN PAGE
+   LOGIN PAGE - BACKGROUND
    ============================================ */
 .fi-simple-layout {
     background-image: url('/images/bg-catering.jpg');
@@ -15,6 +15,17 @@
     backdrop-filter: blur(10px);
     border-radius: 1rem;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* LOGIN PAGE - TOMBOL SIGN IN
+   Override rule "Cancel merah" agar tidak mengenai tombol login */
+.fi-simple-layout button[type="submit"].fi-btn,
+.fi-simple-layout .fi-sc-actions .fi-btn,
+.fi-simple-layout .fi-sc-actions button {
+    background-color: #0f670b !important;
+    background-image: none !important;
+    border-color: #0f670b !important;
+    color: #ffffff !important;
 }
 
 /* ============================================
@@ -126,10 +137,11 @@
 }
 
 /* ============================================
-   DARK MODE - KONTEN
+   DARK MODE - KONTEN & HEADING
    ============================================ */
 .dark .fi-header-heading,
-.dark .fi-page-header h1 {
+.dark .fi-page-header h1,
+.dark h1, .dark h2, .dark h3 {
     color: #ffffff !important;
 }
 
@@ -138,6 +150,30 @@
 .dark .fi-wi-stats-overview-stat {
     background-color: #1f2937 !important;
     color: #e5e7eb !important;
+}
+
+/* ============================================
+   DARK MODE - FORM LABEL
+   ============================================ */
+.dark .fi-fo-field-label-content,
+.dark .fi-fo-field .fi-fo-field-label-content,
+.dark span.fi-fo-field-label-content,
+.dark .fi-fo-field-wrp-label label,
+.dark .fi-fo-field-wrp-label label span,
+.dark .fi-fo-component-ctn label,
+.dark .fi-fo-component-ctn label span {
+    color: #e5e7eb !important;
+    -webkit-text-fill-color: #e5e7eb !important;
+}
+
+/* ============================================
+   DARK MODE - INPUT & TEXTAREA
+   ============================================ */
+.dark .fi-textarea-input,
+.dark textarea {
+    background-color: #f0f7f0 !important;
+    color: #1a1a1a !important;
+    -webkit-text-fill-color: #1a1a1a !important;
 }
 
 /* ============================================
@@ -196,8 +232,10 @@ span.fi-fo-field-label-content,
 }
 
 /* ============================================
-   TOMBOL
+   TOMBOL - UTAMA
    ============================================ */
+
+/* Primary - hijau tua */
 .fi-btn-primary,
 .fi-btn-color-primary {
     background-color: #0f670b !important;
@@ -205,7 +243,7 @@ span.fi-fo-field-label-content,
     border: none !important;
 }
 
-/* Create & create another - hijau muda */
+/* Create another - hijau muda (tombol ke-2 di form) */
 form .fi-sc-actions .fi-btn:nth-child(2) {
     background-color: #22c55e !important;
     color: #ffffff !important;
@@ -213,14 +251,14 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
     opacity: 1 !important;
 }
 
-/* Cancel - merah */
-form .fi-sc-actions .fi-btn:last-child {
+/* Cancel - merah (tombol terakhir di form, KECUALI halaman login) */
+.fi-main form .fi-sc-actions .fi-btn:last-child {
     background-color: #dc2626 !important;
     color: #ffffff !important;
     border: none !important;
 }
 
-/* Tombol View - hijau muda */
+/* View/Action - hijau muda */
 .fi-ac-btn-action {
     background-color: #22c55e !important;
     color: #ffffff !important;
@@ -228,7 +266,7 @@ form .fi-sc-actions .fi-btn:last-child {
     border: none !important;
 }
 
-/* Tombol Delete - merah */
+/* Delete/Danger - merah */
 .fi-btn-color-danger,
 .fi-ac-btn-action.fi-color-danger,
 [class*="fi-color-danger"].fi-btn {
@@ -238,7 +276,7 @@ form .fi-sc-actions .fi-btn:last-child {
     border: none !important;
 }
 
-/* Tombol default/gray */
+/* Default/Gray */
 .fi-btn-color-gray,
 .fi-btn:not([class*="fi-color-primary"]):not([class*="fi-color-danger"]):not([class*="fi-color-success"]) {
     color: #1a1a1a !important;
@@ -357,28 +395,84 @@ form .fi-sc-actions .fi-btn:last-child {
     color: #9ca3af !important;
 }
 /* ============================================
-   DARK MODE - FORM LABEL
+   LOGIN - SIGN IN BUTTON (OVERRIDE KUAT)
    ============================================ */
-.dark .fi-fo-field-label-content,
-.dark .fi-fo-field .fi-fo-field-label-content,
-.dark span.fi-fo-field-label-content,
-.dark .fi-fo-field-wrp-label label,
-.dark .fi-fo-field-wrp-label label span,
-.dark .fi-fo-component-ctn label,
-.dark .fi-fo-component-ctn label span {
-    color: #e5e7eb !important;
-    -webkit-text-fill-color: #e5e7eb !important;
+.fi-simple-layout .fi-btn,
+.fi-simple-layout button,
+.fi-simple-layout [type="submit"],
+html body .fi-simple-layout .fi-btn,
+html body .fi-simple-layout button[type="submit"] {
+    background-color: #0f670b !important;
+    background-image: none !important;
+    border-color: #0f670b !important;
+    color: #ffffff !important;
+    --tw-bg-opacity: 1 !important;
+}
+/* ============================================
+   DARK MODE - LOGIN CARD HEADER
+   ============================================ */
+.dark .fi-simple-header {
+    background-color: transparent !important;
+    background-image: none !important;
 }
 
-.dark .fi-header-heading,
-.dark .fi-page-header h1,
-.dark h1, .dark h2, .dark h3 {
+.fi-simple-main {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark .fi-simple-main .fi-simple-header {
+    background-color: transparent !important;
+}
+
+.dark .fi-simple-layout .fi-simple-main h1,
+.dark .fi-simple-layout .fi-simple-main p {
     color: #ffffff !important;
 }
-/* Textarea dark mode - samakan dengan input biasa */
-.dark .fi-textarea-input,
-.dark textarea {
-    background-color: #f0f7f0 !important;
-    color: #1a1a1a !important;
-    -webkit-text-fill-color: #1a1a1a !important;
+/* ============================================
+   LOGIN PAGE - TEKS LIGHT MODE (GLASSMORPHISM)
+   ============================================ */
+.fi-simple-layout .fi-simple-header h1,
+.fi-simple-layout .fi-simple-header p,
+.fi-simple-layout .fi-simple-page h1,
+.fi-simple-layout .fi-simple-page p,
+.fi-simple-layout h1,
+.fi-simple-layout p,
+.fi-simple-layout a,
+.fi-simple-layout label,
+.fi-simple-layout .fi-fo-field-label-content,
+.fi-simple-layout .fi-checkbox-label {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+.fi-simple-layout a {
+    color: #d1fae5 !important;
+    -webkit-text-fill-color: #d1fae5 !important;
+}
+.fi-simple-layout .fi-logo {
+   height:10rem !important;
+    width: auto !important;
+    max-width: 280px !important;
+   
+}
+/* ============================================
+   DASHBOARD - LOGO SIDEBAR
+   ============================================ */
+.fi-sidebar-header {
+    height: auto !important;
+    padding: 1rem !important;
+}
+
+.fi-sidebar-header .fi-logo img {
+    height: 6rem !important;
+    width: auto !important;
+    max-width: 200px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
 }
