@@ -17,8 +17,6 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-/* LOGIN PAGE - TOMBOL SIGN IN
-   Override rule "Cancel merah" agar tidak mengenai tombol login */
 .fi-simple-layout button[type="submit"].fi-btn,
 .fi-simple-layout .fi-sc-actions .fi-btn,
 .fi-simple-layout .fi-sc-actions button {
@@ -33,7 +31,7 @@
    ============================================ */
 :root:not(.dark) {
     --gray-700: #1a1a1a;
-    --primary-700: #1a1a1a;
+    --primary-700: #3a2a0a;
 }
 
 :root:not(.dark) body,
@@ -41,29 +39,44 @@
 :root:not(.dark) .fi-main-ctn,
 :root:not(.dark) .fi-page,
 :root:not(.dark) .fi-layout-sidebar-page {
-    background-color: #f3f3f3 !important;
+    background-color: #f5ede0 !important;
+    background-image:
+        radial-gradient(ellipse at 0% 0%, rgba(201,168,76,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(163,120,50,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 5%, rgba(74,138,85,0.06) 0%, transparent 35%),
+        radial-gradient(ellipse at 15% 90%, rgba(201,168,76,0.07) 0%, transparent 35%) !important;
 }
 
 :root:not(.dark) .fi-topbar {
-    background-color: #ffffff !important;
-    border-bottom: 1px solid #e5e7eb !important;
+    background-color: rgba(245,237,224,0.95) !important;
+    border-bottom: 1px solid rgba(201,168,76,0.3) !important;
+    backdrop-filter: blur(16px) !important;
+    box-shadow: 0 1px 12px rgba(201,168,76,0.08) !important;
+}
+
+:root:not(.dark) .fi-topbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 5%; right: 5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.5), transparent);
 }
 
 :root:not(.dark) .fi-sidebar,
 :root:not(.dark) .fi-sidebar-header {
-    background-color: #ffffff !important;
-    border-right: 1px solid #e5e7eb !important;
-    --primary-700: #1a1a1a;
-    --gray-700: #1a1a1a;
+    background-color: #efe4d0 !important;
+    border-right: 1px solid rgba(201,168,76,0.25) !important;
+    --primary-700: #3a2a0a;
+    --gray-700: #3a2a0a;
 }
 
 /* ============================================
    LIGHT MODE - SIDEBAR
    ============================================ */
 :root:not(.dark) .fi-sidebar-group-label {
-    color: #9ca3af !important;
+    color: #a08040 !important;
     font-size: 0.65rem !important;
-    letter-spacing: 0.1em !important;
+    letter-spacing: 0.15em !important;
     text-transform: uppercase !important;
 }
 
@@ -72,23 +85,75 @@
 :root:not(.dark) .fi-sidebar-item-button span,
 :root:not(.dark) .fi-sidebar-item-button svg,
 :root:not(.dark) .fi-sidebar-item.fi-sidebar-item-has-url .fi-sidebar-item-btn span.fi-sidebar-item-label {
-    color: #1a1a1a !important;
-    -webkit-text-fill-color: #1a1a1a !important;
+    color: #3a2a0a !important;
+    -webkit-text-fill-color: #3a2a0a !important;
     opacity: 1 !important;
 }
 
 :root:not(.dark) .fi-sidebar-item-button:hover {
-    background-color: #f0f7f0 !important;
-    color: #0f670b !important;
+    background-color: rgba(201,168,76,0.12) !important;
+    color: #8a6a1a !important;
+}
+
+:root:not(.dark) .fi-sidebar-item-button:hover span,
+:root:not(.dark) .fi-sidebar-item-button:hover svg {
+    color: #8a6a1a !important;
+    -webkit-text-fill-color: #8a6a1a !important;
 }
 
 :root:not(.dark) .fi-sidebar-item-button.fi-active,
 :root:not(.dark) .fi-sidebar-item-button.fi-active span,
 :root:not(.dark) .fi-sidebar-item-button.fi-active svg {
-    background-color: #0f670b !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    background-color: rgba(201,168,76,0.18) !important;
+    color: #7a5a10 !important;
+    -webkit-text-fill-color: #7a5a10 !important;
+    border-left: 2px solid #c9a84c !important;
     opacity: 1 !important;
+}
+
+/* ============================================
+   LIGHT MODE - PAGE HEADER & CARDS
+   ============================================ */
+:root:not(.dark) .fi-header-heading,
+:root:not(.dark) .fi-page-header h1 {
+    color: #3a2a0a !important;
+}
+
+:root:not(.dark) .fi-section,
+:root:not(.dark) .fi-card,
+:root:not(.dark) .fi-wi-stats-overview-stat {
+    background-color: rgba(255, 248, 235, 0.90) !important;
+    border: 1px solid rgba(201,168,76,0.22) !important;
+    box-shadow: 0 2px 16px rgba(201,168,76,0.07) !important;
+    border-radius: 12px !important;
+}
+
+:root:not(.dark) .fi-section:hover,
+:root:not(.dark) .fi-card:hover,
+:root:not(.dark) .fi-wi-stats-overview-stat:hover {
+    border-color: rgba(201,168,76,0.4) !important;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.13) !important;
+    transition: all 0.3s !important;
+}
+
+:root:not(.dark) .fi-section-header,
+:root:not(.dark) .fi-card-header {
+    border-bottom: 1px solid rgba(201,168,76,0.15) !important;
+}
+
+:root:not(.dark) .fi-section-header-heading,
+:root:not(.dark) .fi-wi-stats-overview-stat-label {
+    color: #8a6a2a !important;
+    letter-spacing: 0.06em !important;
+}
+
+:root:not(.dark) .fi-wi-stats-overview-stat-value {
+    color: #3a2a0a !important;
+}
+
+:root:not(.dark) .fi-account-widget {
+    background: linear-gradient(135deg, rgba(255,248,235,0.95) 0%, rgba(240,225,190,0.95) 100%) !important;
+    border: 1px solid rgba(201,168,76,0.3) !important;
 }
 
 /* ============================================
@@ -97,60 +162,101 @@
 .dark body,
 .dark .fi-main,
 .dark .fi-main-ctn,
-.dark .fi-page {
-    background-color: #111827 !important;
+.dark .fi-page,
+.dark .fi-layout-sidebar-page {
+    background-color: #080f09 !important;
+    background-image:
+        radial-gradient(ellipse at 0% 0%, rgba(45,90,53,0.55) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(30,58,36,0.65) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 8%, rgba(201,168,76,0.10) 0%, transparent 38%),
+        radial-gradient(ellipse at 20% 90%, rgba(201,168,76,0.06) 0%, transparent 35%) !important;
+    min-height: 100vh;
 }
 
 .dark .fi-topbar,
 .dark header {
-    background-color: #1f2937 !important;
-    border-bottom: 1px solid #374151 !important;
+    background-color: rgba(8,15,9,0.92) !important;
+    border-bottom: 1px solid rgba(201,168,76,0.2) !important;
+    backdrop-filter: blur(16px) !important;
 }
 
 .dark .fi-sidebar,
 .dark .fi-sidebar-header {
-    background-color: #1f2937 !important;
-    border-right: 1px solid #374151 !important;
+    background-color: rgba(8,15,9,0.95) !important;
+    border-right: 1px solid rgba(201,168,76,0.2) !important;
+    backdrop-filter: blur(16px) !important;
 }
 
 /* ============================================
    DARK MODE - SIDEBAR
    ============================================ */
 .dark .fi-sidebar-group-label {
-    color: #9ca3af !important;
+    color: #6a5a3a !important;
     opacity: 1 !important;
     font-size: 0.65rem !important;
-    letter-spacing: 0.1em !important;
+    letter-spacing: 0.15em !important;
     text-transform: uppercase !important;
 }
 
 .dark .fi-sidebar-item-label,
 .dark .fi-sidebar-item-button svg,
 .dark .fi-sidebar-item-icon {
-    color: #e5e7eb !important;
+    color: #c8b89a !important;
     opacity: 1 !important;
+}
+
+.dark .fi-sidebar-item-button:hover {
+    background-color: rgba(74,138,85,0.12) !important;
+    color: #e8c97a !important;
+}
+
+.dark .fi-sidebar-item-button:hover .fi-sidebar-item-label,
+.dark .fi-sidebar-item-button:hover svg {
+    color: #e8c97a !important;
+}
+
+.dark .fi-sidebar-item-button.fi-active {
+    background-color: rgba(74,138,85,0.2) !important;
+    border-left: 2px solid #c9a84c !important;
 }
 
 .dark .fi-sidebar-item-button.fi-active .fi-sidebar-item-label,
 .dark .fi-sidebar-item-button.fi-active svg {
-    color: #4ade80 !important;
+    color: #e8c97a !important;
 }
 
 /* ============================================
-   DARK MODE - KONTEN & HEADING
+   DARK MODE - KONTEN & CARDS
    ============================================ */
 .dark .fi-header-heading,
-.dark .fi-page-header h1,
-.dark h1, .dark h2, .dark h3 {
-    color: #ffffff !important;
+.dark .fi-page-header h1 {
+    color: #f0e6d0 !important;
 }
 
 .dark .fi-section,
 .dark .fi-card,
 .dark .fi-wi-stats-overview-stat {
-    background-color: #1f2937 !important;
-    color: #e5e7eb !important;
+    background-color: rgba(13,25,15,0.85) !important;
+    border: 1px solid rgba(201,168,76,0.15) !important;
+    backdrop-filter: blur(8px) !important;
+    color: #c8b89a !important;
 }
+
+.dark .fi-section:hover,
+.dark .fi-card:hover,
+.dark .fi-wi-stats-overview-stat:hover {
+    border-color: rgba(201,168,76,0.35) !important;
+    box-shadow: 0 0 20px rgba(201,168,76,0.08) !important;
+    transition: all 0.3s !important;
+}
+
+.dark .fi-section-header,
+.dark .fi-card-header {
+    border-bottom: 1px solid rgba(201,168,76,0.1) !important;
+}
+
+.dark .fi-wi-stats-overview-stat-label { color: #c8b89a !important; }
+.dark .fi-wi-stats-overview-stat-value { color: #e8c97a !important; }
 
 /* ============================================
    DARK MODE - FORM LABEL
@@ -162,13 +268,10 @@
 .dark .fi-fo-field-wrp-label label span,
 .dark .fi-fo-component-ctn label,
 .dark .fi-fo-component-ctn label span {
-    color: #e5e7eb !important;
-    -webkit-text-fill-color: #e5e7eb !important;
+    color: #c8b89a !important;
+    -webkit-text-fill-color: #c8b89a !important;
 }
 
-/* ============================================
-   DARK MODE - INPUT & TEXTAREA
-   ============================================ */
 .dark .fi-textarea-input,
 .dark textarea {
     background-color: #f0f7f0 !important;
@@ -207,9 +310,7 @@
     opacity: 1 !important;
 }
 
-.fi-input::placeholder {
-    color: #6b7280 !important;
-}
+.fi-input::placeholder { color: #6b7280 !important; }
 
 .fi-fo-field-label-content,
 .fi-fo-field .fi-fo-field-label-content,
@@ -223,19 +324,12 @@ span.fi-fo-field-label-content,
     font-weight: 500 !important;
 }
 
-.fi-fo-field-wrp-label .fi-fo-field-wrp-label-required-indicator {
-    color: #dc2626 !important;
-}
-
-.fi-header-heading {
-    color: #1a1a1a !important;
-}
+.fi-fo-field-wrp-label .fi-fo-field-wrp-label-required-indicator { color: #dc2626 !important; }
+.fi-header-heading { color: #1a1a1a !important; }
 
 /* ============================================
-   TOMBOL - UTAMA
+   TOMBOL
    ============================================ */
-
-/* Primary - hijau tua */
 .fi-btn-primary,
 .fi-btn-color-primary {
     background-color: #0f670b !important;
@@ -243,7 +337,6 @@ span.fi-fo-field-label-content,
     border: none !important;
 }
 
-/* Create another - hijau muda (tombol ke-2 di form) */
 form .fi-sc-actions .fi-btn:nth-child(2) {
     background-color: #22c55e !important;
     color: #ffffff !important;
@@ -251,14 +344,12 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
     opacity: 1 !important;
 }
 
-/* Cancel - merah (tombol terakhir di form, KECUALI halaman login) */
 .fi-main form .fi-sc-actions .fi-btn:last-child {
     background-color: #dc2626 !important;
     color: #ffffff !important;
     border: none !important;
 }
 
-/* View/Action - hijau muda */
 .fi-ac-btn-action {
     background-color: #22c55e !important;
     color: #ffffff !important;
@@ -266,7 +357,6 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
     border: none !important;
 }
 
-/* Delete/Danger - merah */
 .fi-btn-color-danger,
 .fi-ac-btn-action.fi-color-danger,
 [class*="fi-color-danger"].fi-btn {
@@ -276,14 +366,12 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
     border: none !important;
 }
 
-/* Default/Gray */
 .fi-btn-color-gray,
 .fi-btn:not([class*="fi-color-primary"]):not([class*="fi-color-danger"]):not([class*="fi-color-success"]) {
     color: #1a1a1a !important;
     border: 1.5px solid #6b7280 !important;
 }
 
-/* Sign out - dark mode */
 .dark .fi-account-widget-logout-form button,
 .dark .fi-account-widget-logout-form .fi-btn {
     color: #ffffff !important;
@@ -292,7 +380,7 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
 }
 
 /* ============================================
-   MODAL VIEW
+   MODAL
    ============================================ */
 .fi-modal-window {
     background-color: #ffffff !important;
@@ -300,14 +388,10 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
 }
 
 .fi-modal-header,
-.fi-modal-heading {
-    color: #1a1a1a !important;
-}
+.fi-modal-heading { color: #1a1a1a !important; }
 
 .fi-modal-window label,
-.fi-modal-window .fi-fo-field-label-content {
-    color: #1a1a1a !important;
-}
+.fi-modal-window .fi-fo-field-label-content { color: #1a1a1a !important; }
 
 .fi-modal-window input,
 .fi-modal-window input[readonly],
@@ -325,9 +409,7 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
     border: 1.5px solid #0f670b !important;
 }
 
-.fi-modal-backdrop {
-    background-color: rgba(0, 0, 0, 0.6) !important;
-}
+.fi-modal-backdrop { background-color: rgba(0, 0, 0, 0.6) !important; }
 
 /* ============================================
    TABEL - LIGHT MODE
@@ -335,32 +417,29 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
 :root:not(.dark) .fi-ta-ctn,
 :root:not(.dark) .fi-ta-content,
 :root:not(.dark) table {
-    background-color: #ffffff !important;
+    background-color: rgba(255,248,235,0.95) !important;
     border-radius: 12px !important;
-    border: 1px solid #d1d5db !important;
+    border: 1px solid rgba(201,168,76,0.22) !important;
+    box-shadow: 0 2px 12px rgba(201,168,76,0.07) !important;
 }
 
 :root:not(.dark) .fi-ta-header-cell,
 :root:not(.dark) th {
-    background-color: #f0f7f0 !important;
-    color: #1a1a1a !important;
+    background-color: rgba(240,225,190,0.7) !important;
+    color: #5a3e10 !important;
     font-weight: 600 !important;
-    border-bottom: 2px solid #0f670b !important;
+    border-bottom: 2px solid rgba(201,168,76,0.4) !important;
+    letter-spacing: 0.05em !important;
 }
 
 :root:not(.dark) .fi-ta-row td,
 :root:not(.dark) td {
-    color: #1a1a1a !important;
-    border-bottom: 1px solid #e5e7eb !important;
+    color: #3a2a0a !important;
+    border-bottom: 1px solid rgba(201,168,76,0.1) !important;
 }
 
-:root:not(.dark) .fi-ta-row:hover td {
-    background-color: #f0f7f0 !important;
-}
-
-:root:not(.dark) .fi-ta-empty-state-label {
-    color: #6b7280 !important;
-}
+:root:not(.dark) .fi-ta-row:hover td { background-color: rgba(201,168,76,0.07) !important; }
+:root:not(.dark) .fi-ta-empty-state-label { color: #a08040 !important; }
 
 /* ============================================
    TABEL - DARK MODE
@@ -368,34 +447,30 @@ form .fi-sc-actions .fi-btn:nth-child(2) {
 .dark .fi-ta-ctn,
 .dark .fi-ta-content,
 .dark table {
-    background-color: #1f2937 !important;
+    background-color: rgba(13,25,15,0.85) !important;
     border-radius: 12px !important;
-    border: 1px solid #374151 !important;
+    border: 1px solid rgba(201,168,76,0.2) !important;
 }
 
 .dark .fi-ta-header-cell,
 .dark th {
-    background-color: #111827 !important;
-    color: #e5e7eb !important;
+    background-color: rgba(45,90,53,0.3) !important;
+    color: #c9a84c !important;
     font-weight: 600 !important;
-    border-bottom: 2px solid #0f670b !important;
+    border-bottom: 2px solid rgba(201,168,76,0.4) !important;
 }
 
 .dark .fi-ta-row td,
 .dark td {
-    color: #e5e7eb !important;
-    border-bottom: 1px solid #374151 !important;
+    color: #c8b89a !important;
+    border-bottom: 1px solid rgba(201,168,76,0.08) !important;
 }
 
-.dark .fi-ta-row:hover td {
-    background-color: #374151 !important;
-}
+.dark .fi-ta-row:hover td { background-color: rgba(74,138,85,0.08) !important; }
+.dark .fi-ta-empty-state-label { color: #6a5a3a !important; }
 
-.dark .fi-ta-empty-state-label {
-    color: #9ca3af !important;
-}
 /* ============================================
-   LOGIN - SIGN IN BUTTON (OVERRIDE KUAT)
+   LOGIN - OVERRIDE KUAT
    ============================================ */
 .fi-simple-layout .fi-btn,
 .fi-simple-layout button,
@@ -408,9 +483,7 @@ html body .fi-simple-layout button[type="submit"] {
     color: #ffffff !important;
     --tw-bg-opacity: 1 !important;
 }
-/* ============================================
-   DARK MODE - LOGIN CARD HEADER
-   ============================================ */
+
 .dark .fi-simple-header {
     background-color: transparent !important;
     background-image: none !important;
@@ -424,17 +497,11 @@ html body .fi-simple-layout button[type="submit"] {
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
 }
 
-.dark .fi-simple-main .fi-simple-header {
-    background-color: transparent !important;
-}
+.dark .fi-simple-main .fi-simple-header { background-color: transparent !important; }
 
 .dark .fi-simple-layout .fi-simple-main h1,
-.dark .fi-simple-layout .fi-simple-main p {
-    color: #ffffff !important;
-}
-/* ============================================
-   LOGIN PAGE - TEKS LIGHT MODE (GLASSMORPHISM)
-   ============================================ */
+.dark .fi-simple-layout .fi-simple-main p { color: #ffffff !important; }
+
 .fi-simple-layout .fi-simple-header h1,
 .fi-simple-layout .fi-simple-header p,
 .fi-simple-layout .fi-simple-page h1,
@@ -454,14 +521,15 @@ html body .fi-simple-layout button[type="submit"] {
     color: #d1fae5 !important;
     -webkit-text-fill-color: #d1fae5 !important;
 }
+
 .fi-simple-layout .fi-logo {
-   height:10rem !important;
+    height: 10rem !important;
     width: auto !important;
     max-width: 280px !important;
-   
 }
+
 /* ============================================
-   DASHBOARD - LOGO SIDEBAR
+   LOGO SIDEBAR
    ============================================ */
 .fi-sidebar-header {
     height: auto !important;
@@ -475,4 +543,319 @@ html body .fi-simple-layout button[type="submit"] {
     object-fit: contain !important;
     display: block !important;
     margin: 0 auto !important;
+}
+
+
+/* ============================================================
+   ✨ ANIMASI PREMIUM — DARK & LIGHT MODE
+   ============================================================ */
+
+/* 1. PAGE LOAD FADE-IN */
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fi-main-ctn,
+.fi-page {
+    animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 2. CARD ENTRANCE STAGGER */
+@keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(22px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.fi-wi-stats-overview-stat,
+.fi-section,
+.fi-card {
+    animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fi-wi-stats-overview-stat:nth-child(1),.fi-section:nth-child(1),.fi-card:nth-child(1){animation-delay:0.05s}
+.fi-wi-stats-overview-stat:nth-child(2),.fi-section:nth-child(2),.fi-card:nth-child(2){animation-delay:0.12s}
+.fi-wi-stats-overview-stat:nth-child(3),.fi-section:nth-child(3),.fi-card:nth-child(3){animation-delay:0.19s}
+.fi-wi-stats-overview-stat:nth-child(4),.fi-section:nth-child(4),.fi-card:nth-child(4){animation-delay:0.26s}
+.fi-wi-stats-overview-stat:nth-child(5),.fi-section:nth-child(5),.fi-card:nth-child(5){animation-delay:0.33s}
+.fi-wi-stats-overview-stat:nth-child(6),.fi-section:nth-child(6),.fi-card:nth-child(6){animation-delay:0.40s}
+.fi-wi-stats-overview-stat:nth-child(7),.fi-section:nth-child(7),.fi-card:nth-child(7){animation-delay:0.47s}
+.fi-wi-stats-overview-stat:nth-child(8),.fi-section:nth-child(8),.fi-card:nth-child(8){animation-delay:0.54s}
+
+/* 3. GOLD PARTICLES CANVAS */
+#gold-particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.dark #gold-particles-canvas         { opacity: 0.55; }
+:root:not(.dark) #gold-particles-canvas { opacity: 0.22; }
+
+/* 4. SIDEBAR HOVER SLIDE */
+.fi-sidebar-item-button {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease !important;
+}
+
+.fi-sidebar-item-button::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    height: 100%; width: 3px;
+    background: linear-gradient(to bottom, #c9a84c, #e8c97a);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 0 2px 2px 0;
+}
+
+.fi-sidebar-item-button:hover::before,
+.fi-sidebar-item-button.fi-active::before {
+    transform: scaleY(1);
+}
+
+.fi-sidebar-item-button .fi-sidebar-item-label,
+.fi-sidebar-item-button svg {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease !important;
+}
+
+.fi-sidebar-item-button:hover .fi-sidebar-item-label,
+.fi-sidebar-item-button:hover svg {
+    transform: translateX(4px);
+}
+
+/* 5. TABLE ROW SLIDE-IN */
+@keyframes rowSlideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.fi-ta-row { animation: rowSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.fi-ta-row:nth-child(1) {animation-delay:0.03s} .fi-ta-row:nth-child(2) {animation-delay:0.07s}
+.fi-ta-row:nth-child(3) {animation-delay:0.11s} .fi-ta-row:nth-child(4) {animation-delay:0.15s}
+.fi-ta-row:nth-child(5) {animation-delay:0.19s} .fi-ta-row:nth-child(6) {animation-delay:0.23s}
+.fi-ta-row:nth-child(7) {animation-delay:0.27s} .fi-ta-row:nth-child(8) {animation-delay:0.31s}
+.fi-ta-row:nth-child(9) {animation-delay:0.35s} .fi-ta-row:nth-child(10){animation-delay:0.39s}
+.fi-ta-row:nth-child(11){animation-delay:0.43s} .fi-ta-row:nth-child(12){animation-delay:0.47s}
+.fi-ta-row:nth-child(13){animation-delay:0.51s} .fi-ta-row:nth-child(14){animation-delay:0.55s}
+.fi-ta-row:nth-child(15){animation-delay:0.59s} .fi-ta-row:nth-child(16){animation-delay:0.63s}
+.fi-ta-row:nth-child(17){animation-delay:0.67s} .fi-ta-row:nth-child(18){animation-delay:0.71s}
+.fi-ta-row:nth-child(19){animation-delay:0.75s} .fi-ta-row:nth-child(20){animation-delay:0.79s}
+
+/* 6. TOPBAR - GOLD EDGE PULSE */
+@keyframes edgePulse {
+    0%, 100% {
+        opacity: 0;
+        transform: scaleX(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+.fi-topbar {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Light mode - subtle */
+:root:not(.dark) .fi-topbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        #c9a84c 30%,
+        #f0d070 50%,
+        #c9a84c 70%,
+        transparent 100%
+    );
+    animation: edgePulse 2.5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* Dark mode - lebih terang */
+.dark .fi-topbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        #c9a84c 30%,
+        #ffe080 50%,
+        #c9a84c 70%,
+        transparent 100%
+    );
+    animation: edgePulse 2.5s ease-in-out infinite;
+    transform-origin: center;
+    filter: brightness(1.3);
+}
+/* LIVEWIRE LOADING */
+[wire\:loading] { opacity: 0.6; transition: opacity 0.2s ease; }
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+    *, .fi-main-ctn, .fi-page,
+    .fi-wi-stats-overview-stat, .fi-section, .fi-card,
+    .fi-ta-row, .fi-topbar {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ============================================
+   PAGE HEADER - SEJAJAR DENGAN TABEL
+   ============================================ */
+.fi-header {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+.fi-header-actions-ctn {
+    padding-right: 1rem !important;
+}
+
+.fi-page-content {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+.fi-header {
+    align-items: center !important;
+}
+
+.fi-header-actions-ctn {
+    padding-right: 1rem !important;
+    align-self: center !important;
+    margin-bottom: 0 !important;
+}
+.fi-header.fi-header-has-breadcrumbs {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+/* ============================================
+   PAGE HEADER - VERTICAL CENTER ACTIONS
+   ============================================ */
+.fi-header {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 60px !important;
+}
+
+.fi-header-heading-ctn {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.fi-header-actions-ctn {
+    display: flex !important;
+    align-items: center !important;
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    padding-top: 0 !important;
+}
+/* ============================================
+   MODAL CONTENT - FORCE BLACK TEXT
+   ============================================ */
+.fi-modal-content table td {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+.fi-modal-content table th {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+.fi-modal-content p {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+.fi-modal-content h3 {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+/* ============================================
+   MODAL FIX
+   ============================================ */
+h2.fi-modal-heading {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+}
+
+.fi-modal-content table td,
+.fi-modal-content table th,
+.fi-modal-content p,
+.fi-modal-content h3 {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
+}
+/* ============================================
+   MODAL FIX - DARK THEME
+   ============================================ */
+h2.fi-modal-heading {
+    color: #f0e6d0 !important;
+    -webkit-text-fill-color: #f0e6d0 !important;
+}
+
+.fi-modal-window {
+    background-color: #0d1a0f !important;
+}
+
+.fi-modal-content table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+}
+
+.fi-modal-content table th {
+    background-color: rgba(45,90,53,0.5) !important;
+    color: #e8c97a !important;
+    -webkit-text-fill-color: #e8c97a !important;
+    padding: 8px 10px !important;
+    border-bottom: 2px solid rgba(201,168,76,0.4) !important;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.04em !important;
+}
+
+.fi-modal-content table td {
+    color: #f0e6d0 !important;
+    -webkit-text-fill-color: #f0e6d0 !important;
+    padding: 8px 10px !important;
+    border-bottom: 1px solid rgba(201,168,76,0.1) !important;
+    font-size: 0.82rem !important;
+}
+
+.fi-modal-content table tr:nth-child(even) td {
+    background-color: rgba(74,138,85,0.07) !important;
+}
+
+.fi-modal-content table tr:hover td {
+    background-color: rgba(201,168,76,0.08) !important;
+}
+
+.fi-modal-content h3 {
+    color: #c9a84c !important;
+    -webkit-text-fill-color: #c9a84c !important;
+}
+
+.fi-modal-content p {
+    color: #c8b89a !important;
+    -webkit-text-fill-color: #c8b89a !important;
 }

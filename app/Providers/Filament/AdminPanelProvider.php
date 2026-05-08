@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use Filament\Support\Assets\Js;
 use App\Filament\Pages\Auth\CustomRegister;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\Authenticate;
@@ -21,24 +22,12 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Filament\Support\Facades\FilamentView;  // ← TAMBAH INI
-use Illuminate\Support\Facades\Blade;       // ← TAMBAH INI
+
 
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        FilamentView::registerRenderHook(
-            'panels::head.end',
-            fn () => Blade::render('<style>
-                html body img.fi-logo {
-                    height: 8rem !important;
-                    width: auto !important;
-                    max-width: none !important;
-                }
-            </style>'),
-        );
-        
         return $panel
             ->default()
             ->id('admin')
@@ -82,7 +71,7 @@ class AdminPanelProvider extends PanelProvider
                 for: 'App\\Filament\\Widgets'
             )
             ->widgets([
-                AccountWidget::class,
+            
                
             ])
             ->middleware([
@@ -101,6 +90,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+            ])
+            ->assets([
+                Js::make('gold-particles', asset('js/filament-particles.js')),
             ]);
     }
 }

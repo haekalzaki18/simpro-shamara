@@ -8,10 +8,12 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
+use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\Placeholder;
 use App\Models\Material;
 use App\Models\Product;
 use Illuminate\Support\Str;
-use Filament\Notifications\Notification; // AMUNISI RADAR
+use Filament\Notifications\Notification;
 
 class ProductionForm
 {
@@ -28,7 +30,7 @@ class ProductionForm
                     ->label('Produk yang Dihasilkan')
                     ->relationship('product', 'name')
                     ->required()
-                    ->live() 
+                    ->live()
                     ->afterStateHydrated(function ($set, $get, $state, $record) {
                         if ($state) {
                             $product = Product::with('materialProducts')->find($state);
@@ -53,19 +55,16 @@ class ProductionForm
                         $product = Product::with('materialProducts')->find($state);
                         if ($product) {
                             $set('deskripsi_produk', $product->deskripsi);
-                            
-                            // RADAR PENDETEKSI RESEP
+
                             if ($product->materialProducts->isEmpty()) {
-                                // Jika resep kosong, tembakkan peringatan merah!
                                 Notification::make()
                                     ->danger()
                                     ->title('Resep Kosong!')
                                     ->body("Master data untuk produk {$product->name} belum memiliki daftar bahan baku.")
                                     ->send();
-                                
+
                                 $set('productionMaterials', []);
                             } else {
-                                // Jika resep ada, tarik dan tembakkan notifikasi hijau!
                                 $qtyProd = (float)($get('quantity_product') ?? 1);
                                 $resep = [];
                                 foreach ($product->materialProducts as $item) {
@@ -75,7 +74,7 @@ class ProductionForm
                                     ];
                                 }
                                 $set('productionMaterials', $resep);
-                                
+
                                 Notification::make()
                                     ->success()
                                     ->title('Resep Otomatis Berhasil Ditarik!')
@@ -109,13 +108,66 @@ class ProductionForm
 
                 Textarea::make('deskripsi_produk')
                     ->label('Detail Isi Produk (Info Dapur)')
-                    ->disabled() 
-                    ->dehydrated(false) 
+                    ->disabled()
+                    ->dehydrated(false)
                     ->columnSpanFull(),
+
+                // ===== SECTION BARU: TARGET & REALISASI =====
+                Section::make('🎯 Target & Realisasi Porsi')
+                    ->description('Isi bagian ini untuk memantau food waste harian.')
+                    ->columns(3)
+                    ->schema([
+                        TextInput::make('target_porsi')
+                            ->label('Target Porsi (dari Pesanan)')
+                            ->numeric()
+                            ->required()
+                            ->suffix('porsi')
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function ($set, $get, $state) {
+                                $toleransi = (float)($get('toleransi_persen') ?? 2);
+                                $target = (float)($state ?? 0);
+                                $set('preview_target', (int) round($target * (1 + $toleransi / 100)));
+                            }),
+
+                        TextInput::make('toleransi_persen')
+                            ->label('Toleransi Cadangan (%)')
+                            ->numeric()
+                            ->default(2)
+                            ->suffix('%')
+                            ->required()
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function ($set, $get, $state) {
+                                $toleransi = (float)($state ?? 2);
+                                $target = (float)($get('target_porsi') ?? 0);
+                                $set('preview_target', (int) round($target * (1 + $toleransi / 100)));
+                            }),
+
+                        TextInput::make('preview_target')
+                            ->label('Target + Toleransi (Final)')
+                            ->numeric()
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->suffix('porsi')
+                            ->helperText('Ini acuan memasak untuk dapur.'),
+
+                        TextInput::make('realisasi_porsi')
+                            ->label('Realisasi Porsi (Hasil Nyata)')
+                            ->numeric()
+                            ->nullable()
+                            ->suffix('porsi')
+                            ->helperText('Diisi oleh Kepala Dapur setelah masak selesai.')
+                            ->columnSpan(2),
+
+                        Textarea::make('catatan_waste')
+                            ->label('Catatan (opsional)')
+                            ->placeholder('Contoh: Ayam gosong 5 porsi, nasi kurang matang...')
+                            ->columnSpan(3),
+                    ]),
+                // ===== END SECTION =====
 
                 Repeater::make('productionMaterials')
                     ->label('Bahan Baku yang Digunakan')
-                    ->relationship('productionMaterials') 
+                    ->relationship('productionMaterials')
                     ->schema([
                         Select::make('material_id')
                             ->label('Pilih Bahan')
