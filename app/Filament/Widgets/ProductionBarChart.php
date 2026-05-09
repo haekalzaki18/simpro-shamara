@@ -100,6 +100,7 @@ class ProductionBarChart extends ChartWidget
                     'display' => true,
                     'position' => 'bottom',
                     'labels' => [
+                        'color' => '#c9a84c',
                         'padding' => 20,
                         'usePointStyle' => true,
                         'pointStyleWidth' => 10,

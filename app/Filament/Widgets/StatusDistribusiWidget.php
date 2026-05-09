@@ -41,32 +41,31 @@ class StatusDistribusiWidget extends Widget implements HasForms, HasActions
                 foreach ($statusMap as $key => $info) {
                     $items = $orders->get($key, collect());
                     $html .= '<div style="margin-bottom:1.5rem;">';
-                    $html .= '<h3 style="color:'.$info['color'].';font-size:0.85rem;font-weight:700;margin-bottom:0.5rem;">'
+                    $html .= '<h3 class="modal-status-title" style="color:'.$info['color'].';font-size:0.85rem;font-weight:700;margin-bottom:0.5rem;">'
                         .$info['label']
-                        .' <span style="color:#c8b89a;font-weight:400;">('.$items->count().' pesanan)</span></h3>';
+                        .' <span class="modal-status-count" style="font-weight:400;">('.$items->count().' pesanan)</span></h3>';
 
                     if ($items->count() > 0) {
-                        $html .= '<table style="width:100%;font-size:0.82rem;border-collapse:collapse;">';
+                        $html .= '<table class="modal-distribusi-table" style="width:100%;font-size:0.82rem;border-collapse:collapse;">';
                         $html .= '<thead>';
-                        $html .= '<tr style="background-color:rgba(45,90,53,0.5);border-bottom:2px solid rgba(201,168,76,0.4);">';
-                        $html .= '<th style="text-align:left;padding:8px 10px;color:#e8c97a;-webkit-text-fill-color:#e8c97a;font-weight:700;">No. Pesanan</th>';
-                        $html .= '<th style="text-align:left;padding:8px 10px;color:#e8c97a;-webkit-text-fill-color:#e8c97a;font-weight:700;">Nama Pemesan</th>';
-                        $html .= '<th style="text-align:left;padding:8px 10px;color:#e8c97a;-webkit-text-fill-color:#e8c97a;font-weight:700;">Tanggal Acara</th>';
-                        $html .= '<th style="text-align:left;padding:8px 10px;color:#e8c97a;-webkit-text-fill-color:#e8c97a;font-weight:700;">Tempat</th>';
+                        $html .= '<tr class="modal-distribusi-thead-row">';
+                        $html .= '<th class="modal-distribusi-th" style="text-align:left;padding:8px 10px;font-weight:700;">No. Pesanan</th>';
+                        $html .= '<th class="modal-distribusi-th" style="text-align:left;padding:8px 10px;font-weight:700;">Nama Pemesan</th>';
+                        $html .= '<th class="modal-distribusi-th" style="text-align:left;padding:8px 10px;font-weight:700;">Tanggal Acara</th>';
+                        $html .= '<th class="modal-distribusi-th" style="text-align:left;padding:8px 10px;font-weight:700;">Tempat</th>';
                         $html .= '</tr>';
                         $html .= '</thead><tbody>';
                         foreach ($items as $i => $order) {
-                            $bg = $i % 2 === 0 ? 'rgba(13,25,15,0.85)' : 'rgba(74,138,85,0.07)';
-                            $html .= '<tr style="background-color:'.$bg.';border-bottom:1px solid rgba(201,168,76,0.1);">';
-                            $html .= '<td style="padding:8px 10px;color:#f0e6d0;-webkit-text-fill-color:#f0e6d0;font-size:0.82rem;">'.$order->nomor_pesanan.'</td>';
-                            $html .= '<td style="padding:8px 10px;color:#f0e6d0;-webkit-text-fill-color:#f0e6d0;font-size:0.82rem;">'.$order->nama_pemesan.'</td>';
-                            $html .= '<td style="padding:8px 10px;color:#f0e6d0;-webkit-text-fill-color:#f0e6d0;font-size:0.82rem;">'.$order->tanggal_acara.'</td>';
-                            $html .= '<td style="padding:8px 10px;color:#f0e6d0;-webkit-text-fill-color:#f0e6d0;font-size:0.82rem;">'.$order->tempat_acara.'</td>';
+                            $html .= '<tr class="modal-distribusi-row '.($i % 2 === 0 ? 'modal-distribusi-row-even' : 'modal-distribusi-row-odd').'">';
+                            $html .= '<td class="modal-distribusi-td" style="padding:8px 10px;font-size:0.82rem;">'.e($order->nomor_pesanan).'</td>';
+                            $html .= '<td class="modal-distribusi-td" style="padding:8px 10px;font-size:0.82rem;">'.e($order->nama_pemesan).'</td>';
+                            $html .= '<td class="modal-distribusi-td" style="padding:8px 10px;font-size:0.82rem;">'.e($order->tanggal_acara).'</td>';
+                            $html .= '<td class="modal-distribusi-td" style="padding:8px 10px;font-size:0.82rem;">'.e($order->tempat_acara).'</td>';
                             $html .= '</tr>';
                         }
                         $html .= '</tbody></table>';
                     } else {
-                        $html .= '<p style="color:#c8b89a;font-style:italic;font-size:0.8rem;padding:8px 0;">Tidak ada pesanan.</p>';
+                        $html .= '<p class="modal-distribusi-empty" style="font-style:italic;font-size:0.8rem;padding:8px 0;">Tidak ada pesanan.</p>';
                     }
                     $html .= '</div>';
                 }

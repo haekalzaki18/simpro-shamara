@@ -42,12 +42,23 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('8rem')
             ->defaultThemeMode(\Filament\Enums\ThemeMode::Light)
             ->colors([
-                'primary' => Color::hex('#0f670b'),
-                'gray'    => Color::hex('#6b7280'),  
+                'primary' => [
+                    50  => '#f0fdf0',
+                    100 => '#dcfce7',
+                    200 => '#bbf7d0',
+                    300 => '#86efac',
+                    400 => '#4ade80',
+                    500 => '#0f670b',
+                    600 => '#f0f7f0',
+                    700 => '#3a2a0a',
+                    800 => '#2d2008',
+                    900 => '#1a1205',
+                    950 => '#0d0903',
+                ],
+                'gray' => Color::hex('#6b7280'),
             ])
             ->navigationGroups([
                 NavigationGroup::make('Produksi'),
-                             
                 NavigationGroup::make('Keuangan')
                     ->collapsed(),
                 NavigationGroup::make('Market')
@@ -70,10 +81,7 @@ class AdminPanelProvider extends PanelProvider
                 in: app_path('Filament/Widgets'),
                 for: 'App\\Filament\\Widgets'
             )
-            ->widgets([
-            
-               
-            ])
+            ->widgets([])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

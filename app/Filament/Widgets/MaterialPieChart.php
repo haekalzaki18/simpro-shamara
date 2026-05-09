@@ -12,7 +12,7 @@ class MaterialPieChart extends ChartWidget
 
     public static function isDiscovered(): bool
     {
-        return false; // ← sembunyikan dari auto-discover dashboard
+        return false;
     }
 
     protected function getData(): array
@@ -57,6 +57,7 @@ class MaterialPieChart extends ChartWidget
                 'legend' => [
                     'position' => 'right',
                     'labels' => [
+                        'color' => '#c9a84c',
                         'padding' => 20,
                         'usePointStyle' => true,
                         'pointStyleWidth' => 10,
