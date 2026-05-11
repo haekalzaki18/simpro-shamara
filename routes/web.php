@@ -6,9 +6,7 @@ use App\Models\Product;
 use App\Models\Production;
 use Illuminate\Support\Facades\DB;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn() => view('home'));
 
 /**
  * 1. ALAMAT PRINT
@@ -83,3 +81,9 @@ Route::get('/order/{order}/kirim-dapur', function (Order $order) {
         return redirect('/admin/orders');
     });
 })->name('order.kirim_dapur');
+/**
+ * 3. HALAMAN PUBLIK
+ */
+Route::get('/', fn() => view('home'));
+Route::get('/contact', fn() => view('contact'));
+Route::get('/market/pesanan/create', fn() => view('daftar-pesanan'))->middleware('auth');
