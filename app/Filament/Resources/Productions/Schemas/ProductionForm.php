@@ -9,9 +9,9 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Schemas\Components\Section;
-use Filament\Forms\Components\Placeholder;
 use App\Models\Material;
 use App\Models\Product;
+use App\Models\Order;
 use Illuminate\Support\Str;
 use Filament\Notifications\Notification;
 
@@ -26,6 +26,17 @@ class ProductionForm
                     ->default(now())
                     ->required(),
 
+                Select::make('order_id')
+                    ->label('Pesanan Terkait (Opsional)')
+                    ->options(
+                        Order::whereIn('status', ['on_going', 'dalam_proses'])
+                            ->get()
+                            ->mapWithKeys(fn ($o) => [$o->id => $o->nomor_pesanan . ' - ' . $o->nama_pemesan])
+                    )
+                    ->searchable()
+                    ->nullable()
+                    ->placeholder('Pilih pesanan jika ada'),
+
                 Select::make('product_id')
                     ->label('Produk yang Dihasilkan')
                     ->relationship('product', 'name')
@@ -36,7 +47,6 @@ class ProductionForm
                             $product = Product::with('materialProducts')->find($state);
                             if ($product) {
                                 $set('deskripsi_produk', $product->deskripsi);
-
                                 if ($record && !$record->productionMaterials()->exists()) {
                                     $qtyProd = (float)($record->quantity_product ?? 1);
                                     $resep = [];
@@ -55,14 +65,12 @@ class ProductionForm
                         $product = Product::with('materialProducts')->find($state);
                         if ($product) {
                             $set('deskripsi_produk', $product->deskripsi);
-
                             if ($product->materialProducts->isEmpty()) {
                                 Notification::make()
                                     ->danger()
                                     ->title('Resep Kosong!')
                                     ->body("Master data untuk produk {$product->name} belum memiliki daftar bahan baku.")
                                     ->send();
-
                                 $set('productionMaterials', []);
                             } else {
                                 $qtyProd = (float)($get('quantity_product') ?? 1);
@@ -74,7 +82,6 @@ class ProductionForm
                                     ];
                                 }
                                 $set('productionMaterials', $resep);
-
                                 Notification::make()
                                     ->success()
                                     ->title('Resep Otomatis Berhasil Ditarik!')
@@ -112,7 +119,6 @@ class ProductionForm
                     ->dehydrated(false)
                     ->columnSpanFull(),
 
-                // ===== SECTION BARU: TARGET & REALISASI =====
                 Section::make('🎯 Target & Realisasi Porsi')
                     ->description('Isi bagian ini untuk memantau food waste harian.')
                     ->columns(3)
@@ -163,7 +169,6 @@ class ProductionForm
                             ->placeholder('Contoh: Ayam gosong 5 porsi, nasi kurang matang...')
                             ->columnSpan(3),
                     ]),
-                // ===== END SECTION =====
 
                 Repeater::make('productionMaterials')
                     ->label('Bahan Baku yang Digunakan')
@@ -175,7 +180,6 @@ class ProductionForm
                             ->required()
                             ->searchable()
                             ->live(),
-
                         TextInput::make('quantity')
                             ->label('Jumlah Terpakai')
                             ->numeric()

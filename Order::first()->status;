@@ -1,0 +1,13 @@
+[90m= [39m[
+    [32m"[39m[32mid[39m[32m"[39m,
+    [32m"[39m[32mnomor_pesanan[39m[32m"[39m,
+    [32m"[39m[32mnama_pemesan[39m[32m"[39m,
+    [32m"[39m[32mnomer_hp[39m[32m"[39m,
+    [32m"[39m[32mtanggal_acara[39m[32m"[39m,
+    [32m"[39m[32mtempat_acara[39m[32m"[39m,
+    [32m"[39m[32mstatus[39m[32m"[39m,
+    [32m"[39m[32mjam_berangkat[39m[32m"[39m,
+    [32m"[39m[32mjam_acara[39m[32m"[39m,
+    [32m"[39m[32mcreated_at[39m[32m"[39m,
+    [32m"[39m[32mupdated_at[39m[32m"[39m,
+  ]

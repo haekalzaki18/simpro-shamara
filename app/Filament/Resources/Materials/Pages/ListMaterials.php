@@ -16,6 +16,7 @@ use Filament\Actions\Exports\Enums\ExportFormat;
 
 class ListMaterials extends ListRecords
 {
+    protected ?string $pollingInterval = '5s';
     protected static string $resource = MaterialResource::class;
 
     protected function getHeaderActions(): array

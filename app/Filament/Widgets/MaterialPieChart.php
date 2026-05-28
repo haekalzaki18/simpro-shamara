@@ -1,8 +1,8 @@
 <?php
-
 namespace App\Filament\Widgets;
 
 use App\Models\Order;
+use App\Models\Production;
 use Filament\Widgets\ChartWidget;
 
 class MaterialPieChart extends ChartWidget
@@ -18,13 +18,13 @@ class MaterialPieChart extends ChartWidget
     protected function getData(): array
     {
         $onGoing    = Order::where('status', 'on_going')->count();
-        $inProgress = Order::where('status', 'in_progress')->count();
+        $inProgress = Production::where('status', 'dalam_proses')->count();
         $done       = Order::where('status', 'done')->count();
 
         return [
             'datasets' => [
                 [
-                    'label' => 'Jumlah Pesanan',
+                    'label' => 'Jumlah',
                     'data' => [$onGoing, $inProgress, $done],
                     'backgroundColor' => [
                         'rgba(201, 168, 76, 0.85)',
