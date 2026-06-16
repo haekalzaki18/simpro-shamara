@@ -1,0 +1,114 @@
+<x-filament-panels::page>
+    <div class="space-y-4">
+
+        {{-- Stats Overview --}}
+        <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 text-center">
+                <p class="text-2xl font-bold text-gray-800">{{ $this->getTotalMaterials() }}</p>
+                <p class="text-xs text-gray-400 mt-1">Total Bahan Baku</p>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 text-center">
+                <p class="text-2xl font-bold text-green-600">{{ $this->getSafeStockCount() }}</p>
+                <p class="text-xs text-gray-400 mt-1">Stok Aman</p>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 text-center">
+                <p class="text-2xl font-bold text-red-500">{{ $this->getLowStockCount() }}</p>
+                <p class="text-xs text-gray-400 mt-1">Stok Menipis</p>
+            </div>
+        </div>
+
+        {{-- Filter & Search --}}
+        <div class="flex items-center gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm flex-wrap">
+            <input
+                type="text"
+                wire:model.live="search"
+                placeholder="Cari bahan baku..."
+                class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm flex-1 min-w-[200px] focus:outline-none focus:ring-2 focus:ring-amber-400"
+            >
+            <select
+                wire:model.live="filter"
+                class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            >
+                <option value="all">Semua</option>
+                <option value="aman">Stok Aman</option>
+                <option value="menipis">Stok Menipis</option>
+                <option value="habis">Habis</option>
+            </select>
+        </div>
+
+        {{-- Tabel Materials --}}
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                <h2 class="font-semibold text-gray-700">Ketersediaan Stok Bahan Baku</h2>
+                <span class="text-xs bg-amber-100 text-amber-700 px-3 py-1 rounded-full font-medium">
+                    {{ $this->getMaterials()->count() }} bahan
+                </span>
+            </div>
+
+            @php $materials = $this->getMaterials(); @endphp
+
+            @if($materials->isEmpty())
+                <div class="text-center py-16 text-gray-400">
+                    <x-heroicon-o-inbox class="w-12 h-12 mx-auto mb-3 opacity-40"/>
+                    <p>Tidak ada bahan baku ditemukan.</p>
+                </div>
+            @else
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="bg-amber-50 text-amber-800">
+                        <tr>
+                            <th class="px-4 py-3 text-left font-semibold">Nama Bahan</th>
+                            <th class="px-4 py-3 text-center font-semibold">Satuan</th>
+                            <th class="px-4 py-3 text-center font-semibold">Stok Saat Ini</th>
+                            <th class="px-4 py-3 text-center font-semibold">Batas Aman</th>
+                            <th class="px-4 py-3 text-center font-semibold">Status</th>
+                            <th class="px-4 py-3 text-center font-semibold">Persentase</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50">
+                        @foreach($materials as $material)
+                        @php
+                            $percent = $material->min_stock > 0
+                                ? min(100, round(($material->stock / $material->min_stock) * 100))
+                                : 100;
+                            $status = $material->stock <= 0 ? 'habis'
+                                : ($material->stock <= $material->min_stock ? 'menipis' : 'aman');
+                        @endphp
+                        <tr class="hover:bg-amber-50/50 transition">
+                            <td class="px-4 py-3 font-semibold text-gray-800">{{ $material->name }}</td>
+                            <td class="px-4 py-3 text-center text-gray-500">{{ $material->unit }}</td>
+                            <td class="px-4 py-3 text-center font-bold
+                                {{ $status === 'aman' ? 'text-green-600' : ($status === 'menipis' ? 'text-yellow-600' : 'text-red-500') }}">
+                                {{ number_format($material->stock) }}
+                            </td>
+                            <td class="px-4 py-3 text-center text-gray-500">{{ number_format($material->min_stock) }}</td>
+                            <td class="px-4 py-3 text-center">
+                                <span class="px-2 py-1 rounded-full text-xs font-semibold
+                                    {{ $status === 'aman' ? 'bg-green-100 text-green-700'
+                                    : ($status === 'menipis' ? 'bg-yellow-100 text-yellow-700'
+                                    : 'bg-red-100 text-red-600') }}">
+                                    {{ ucfirst($status) }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex-1 bg-gray-100 rounded-full h-2">
+                                        <div class="h-2 rounded-full transition-all
+                                            {{ $status === 'aman' ? 'bg-green-500'
+                                            : ($status === 'menipis' ? 'bg-yellow-400'
+                                            : 'bg-red-400') }}"
+                                            style="width: {{ $percent }}%">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-gray-400 w-8">{{ $percent }}%</span>
+                                </div>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @endif
+        </div>
+    </div>
+</x-filament-panels::page>
