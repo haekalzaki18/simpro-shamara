@@ -1,14 +1,15 @@
 <?php
+
 namespace App\Filament\Widgets;
 
-use App\Models\Order;
 use App\Models\Production;
 use Filament\Widgets\ChartWidget;
 
 class MaterialPieChart extends ChartWidget
 {
     protected ?string $heading = 'STATUS DISTRIBUSI';
-    protected int | string | array $columnSpan = 1;
+
+    protected int|string|array $columnSpan = 1;
 
     public static function isDiscovered(): bool
     {
@@ -17,31 +18,45 @@ class MaterialPieChart extends ChartWidget
 
     protected function getData(): array
     {
-        $onGoing    = Order::where('status', 'on_going')->count();
-        $inProgress = Production::where('status', 'dalam_proses')->count();
-        $done       = Order::where('status', 'done')->count();
+        /*
+         * Dalam Proses:
+         * Data produksi yang sudah dikirim ke dapur dan sedang dikerjakan.
+         */
+        $dalamProses = Production::whereIn('status', ['dalam_proses', 'in_progress'])
+            ->count();
+
+        /*
+         * Selesai:
+         * Data produksi yang sudah selesai.
+         */
+        $selesai = Production::whereIn('status', ['selesai', 'done'])
+            ->count();
 
         return [
             'datasets' => [
                 [
                     'label' => 'Jumlah',
-                    'data' => [$onGoing, $inProgress, $done],
+                    'data' => [
+                        $dalamProses,
+                        $selesai,
+                    ],
                     'backgroundColor' => [
-                        'rgba(201, 168, 76, 0.85)',
-                        'rgba(74, 138, 85, 0.85)',
-                        'rgba(45, 90, 53, 0.85)',
+                    'rgba(201, 168, 76, 0.85)', // Dalam Proses = kuning
+                    'rgba(45, 90, 53, 0.85)',   // Selesai = hijau
                     ],
                     'borderColor' => [
-                        'rgba(201, 168, 76, 1)',
-                        'rgba(74, 138, 85, 1)',
-                        'rgba(45, 90, 53, 1)',
+                    'rgba(201, 168, 76, 1)', // Dalam Proses = kuning
+                    'rgba(45, 90, 53, 1)',   // Selesai = hijau
                     ],
                     'borderWidth' => 2,
                     'hoverOffset' => 12,
                     'hoverBorderWidth' => 3,
                 ],
             ],
-            'labels' => ['On Going', 'In Progress', 'Done'],
+            'labels' => [
+                'Dalam Proses',
+                'Selesai',
+            ],
         ];
     }
 
@@ -61,7 +76,10 @@ class MaterialPieChart extends ChartWidget
                         'padding' => 20,
                         'usePointStyle' => true,
                         'pointStyleWidth' => 10,
-                        'font' => ['size' => 12, 'family' => 'Lato'],
+                        'font' => [
+                            'size' => 12,
+                            'family' => 'Lato',
+                        ],
                     ],
                 ],
                 'tooltip' => [

@@ -2,27 +2,26 @@
 
 namespace App\Providers\Filament;
 
-use Filament\Support\Assets\Js;
 use App\Filament\Pages\Auth\CustomRegister;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Assets\Js;
 use Filament\Support\Colors\Color;
-use Filament\Navigation\NavigationGroup;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
+use Filament\Support\Enums\Width;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -32,15 +31,15 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->maxContentWidth(Width::Full)
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->registration(CustomRegister::class)
             ->passwordReset()
             ->brandName('')
-            ->brandName('')
             ->brandLogo(asset('images/logo_shamara.png'))
             ->brandLogoHeight('8rem')
-            ->defaultThemeMode(\Filament\Enums\ThemeMode::Light)
+            ->defaultThemeMode(ThemeMode::Light)
             ->colors([
                 'primary' => [
                     50  => '#f0fdf0',
@@ -58,12 +57,20 @@ class AdminPanelProvider extends PanelProvider
                 'gray' => Color::hex('#6b7280'),
             ])
             ->navigationGroups([
-                NavigationGroup::make('Produksi'),
-                NavigationGroup::make('Keuangan')
-                    ->collapsed(),
-                NavigationGroup::make('Market')
-                    ->collapsed(),
-                NavigationGroup::make('Filament Shield')
+                NavigationGroup::make()
+                    ->label('MASTER DATA'),
+
+                NavigationGroup::make()
+                    ->label('MARKET'),
+
+                NavigationGroup::make()
+                    ->label('PRODUKSI'),
+
+                NavigationGroup::make()
+                    ->label('KEUANGAN'),
+
+                NavigationGroup::make()
+                    ->label('Filament Shield')
                     ->collapsed(),
             ])
             ->discoverResources(

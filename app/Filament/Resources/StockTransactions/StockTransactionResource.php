@@ -3,13 +3,12 @@
 namespace App\Filament\Resources\StockTransactions;
 
 use App\Models\StockTransaction;
-use Filament\Resources\Resource;
-use Filament\Forms;
-use Filament\Tables;
-// KITA UBAH FORM MENJADI SCHEMA DI SINI
-use Filament\Schemas\Schema;
-use Filament\Tables\Table;
 use BackedEnum;
+use Filament\Forms;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Tables;
+use Filament\Tables\Table;
 
 class StockTransactionResource extends Resource
 {
@@ -17,16 +16,25 @@ class StockTransactionResource extends Resource
 
     protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    // KITA UBAH PARAMETERNYA MENJADI SCHEMA
+    protected static ?string $navigationLabel = 'Stock Transactions';
+
+    protected static ?string $modelLabel = 'Stock Transaction';
+
+    protected static ?string $pluralModelLabel = 'Stock Transactions';
+
+    protected static string | \UnitEnum | null $navigationGroup = 'PRODUKSI';
+
+    protected static ?int $navigationSort = 2;
+
     public static function form(Schema $schema): Schema
     {
         return $schema
-            ->components([ // UBAH ->schema MENGGUNAKAN ->components
+            ->components([
                 Forms\Components\Select::make('material_id')
                     ->relationship('material', 'name')
                     ->required()
                     ->label('Bahan Baku'),
-                    
+
                 Forms\Components\Select::make('type')
                     ->options([
                         'masuk' => 'Barang Masuk (+)',
@@ -34,15 +42,15 @@ class StockTransactionResource extends Resource
                     ])
                     ->required()
                     ->label('Jenis Transaksi'),
-                    
+
                 Forms\Components\TextInput::make('quantity')
                     ->numeric()
                     ->required()
                     ->minValue(1)
                     ->label('Jumlah'),
-                    
+
                 Forms\Components\TextInput::make('keterangan')
-                    ->label('Keterangan / Referensi (Opsional)')
+                    ->label('Keterangan / Referensi')
                     ->maxLength(255),
             ]);
     }
@@ -55,12 +63,12 @@ class StockTransactionResource extends Resource
                     ->dateTime('d M Y - H:i')
                     ->label('Tanggal')
                     ->sortable(),
-                    
+
                 Tables\Columns\TextColumn::make('material.name')
                     ->label('Bahan Baku')
                     ->searchable()
                     ->sortable(),
-                    
+
                 Tables\Columns\TextColumn::make('type')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -68,20 +76,23 @@ class StockTransactionResource extends Resource
                         'keluar' => 'danger',
                         default => 'gray',
                     })
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'masuk' => 'Barang Masuk',
+                        'keluar' => 'Barang Keluar',
+                        default => $state,
+                    })
                     ->label('Jenis'),
-                    
+
                 Tables\Columns\TextColumn::make('quantity')
                     ->numeric()
                     ->label('Jumlah'),
-                    
+
                 Tables\Columns\TextColumn::make('keterangan')
                     ->label('Keterangan'),
             ])
             ->defaultSort('created_at', 'desc')
-            ->actions([
-                // Kita kosongkan agar tidak ada tombol Edit/Delete/View
-                // Ini untuk menjaga keamanan data riwayat gudang!
-            ]);
+            ->recordActions([])
+            ->toolbarActions([]);
     }
 
     public static function getRelations(): array

@@ -12,33 +12,51 @@ class Product extends Model
     use HasFactory;
 
     /**
-     * Bebaskan gembok agar data bisa masuk secara mass-assignment.
-     * @var array
+     * Membebaskan semua field agar bisa diisi mass-assignment.
      */
     protected $guarded = [];
 
     /**
-     * JALUR 1: Relasi Many-to-Many ke Material.
-     * Digunakan untuk kebutuhan logika potong stok otomatis dan perhitungan HPP.
-     * 
-     * @return BelongsToMany
+     * RELASI LAMA:
+     * Product langsung memiliki banyak bahan baku.
+     * Relasi ini tetap dipertahankan agar fitur lama tidak langsung error.
      */
     public function materials(): BelongsToMany
     {
         return $this->belongsToMany(Material::class, 'material_product')
-                    ->withPivot('quantity')
-                    ->withTimestamps();
+            ->withPivot('quantity')
+            ->withTimestamps();
     }
 
     /**
-     * JALUR 2: Relasi One-to-Many ke MaterialProduct (Pivot Model).
-     * Relasi ini khusus digunakan agar form Repeater di Filament dapat 
-     * membaca dan menyimpan data resep dengan lancar.
-     * 
-     * @return HasMany
+     * RELASI LAMA:
+     * Digunakan oleh Repeater Filament lama untuk menyimpan bahan baku product.
      */
     public function materialProducts(): HasMany
     {
         return $this->hasMany(MaterialProduct::class);
+    }
+
+    /**
+     * RELASI BARU:
+     * Product / Paket memiliki banyak Menu.
+     *
+     * Contoh:
+     * Product: Meal Box
+     * Menu: Ayam Bakar, Roti
+     */
+    public function menus(): BelongsToMany
+    {
+        return $this->belongsToMany(Menu::class, 'menu_product')
+            ->withTimestamps();
+    }
+
+    /**
+     * RELASI BARU:
+     * Digunakan jika nanti ingin memakai Repeater Filament untuk memilih menu pada product.
+     */
+    public function menuProducts(): HasMany
+    {
+        return $this->hasMany(MenuProduct::class);
     }
 }

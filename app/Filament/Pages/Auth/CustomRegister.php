@@ -1,14 +1,14 @@
 <?php
+
 namespace App\Filament\Pages\Auth;
 
 use Filament\Auth\Pages\Register as BaseRegister;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Spatie\Permission\Models\Role;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Permission\Models\Role;
 
-class CustomRegister extends BaseRegister 
+class CustomRegister extends BaseRegister
 {
     public function form(Schema $schema): Schema
     {
@@ -18,6 +18,7 @@ class CustomRegister extends BaseRegister
                 $this->getEmailFormComponent(),
                 $this->getPasswordFormComponent(),
                 $this->getPasswordConfirmationFormComponent(),
+
                 Select::make('role')
                     ->label('Role')
                     ->options([
@@ -25,20 +26,25 @@ class CustomRegister extends BaseRegister
                         'Finance' => 'Finance',
                         'Produksi' => 'Produksi',
                     ])
+                    ->placeholder('Pilih Role')
                     ->required(),
-            ]);            
-
-                    
+            ]);
     }
 
     protected function handleRegistration(array $data): Model
     {
         $roleName = $data['role'] ?? null;
+
         unset($data['role']);
 
         $user = parent::handleRegistration($data);
 
         if ($roleName) {
+            Role::firstOrCreate([
+                'name' => $roleName,
+                'guard_name' => 'web',
+            ]);
+
             $user->assignRole($roleName);
         }
 

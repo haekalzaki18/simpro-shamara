@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Filament\Pages;
 
 use App\Models\Material;
@@ -9,25 +10,27 @@ use Filament\Support\Icons\Heroicon;
 class MaterialStockReport extends Page
 {
     protected static ?string $navigationLabel = 'Stock Report';
+
     protected static ?int $navigationSort = 3;
 
-    public static function getNavigationIcon(): string|BackedEnum|null
+    public string $search = '';
+
+    public string $filter = 'all';
+
+    public static function getNavigationIcon(): string | BackedEnum | null
     {
         return Heroicon::OutlinedArchiveBox;
     }
 
     public static function getNavigationGroup(): ?string
     {
-        return 'Produksi';
+        return 'PRODUKSI';
     }
 
     public function getView(): string
     {
         return 'filament.pages.material-stock-report';
     }
-
-    public string $search = '';
-    public string $filter = 'all';
 
     public function getMaterials()
     {
@@ -45,7 +48,9 @@ class MaterialStockReport extends Page
             $query->where('stock', '<=', 0);
         }
 
-        return $query->orderBy('stock')->get();
+        return $query
+            ->orderBy('stock')
+            ->get();
     }
 
     public function getTotalMaterials(): int

@@ -11,16 +11,19 @@ use Illuminate\Support\Carbon;
 class ProductionReport extends Page
 {
     protected static ?string $navigationLabel = 'Production Report';
-    protected static ?int $navigationSort = 5;
 
-    public static function getNavigationIcon(): string|BackedEnum|null
+    protected static ?int $navigationSort = 4;
+
+    public string $filter = 'week';
+
+    public static function getNavigationIcon(): string | BackedEnum | null
     {
         return Heroicon::OutlinedChartBar;
     }
 
     public static function getNavigationGroup(): ?string
     {
-        return 'Produksi';
+        return 'PRODUKSI';
     }
 
     public function getView(): string
@@ -28,35 +31,44 @@ class ProductionReport extends Page
         return 'filament.pages.production-report';
     }
 
-    public string $filter = 'week';
-
     public function getProductions()
     {
         $query = Production::with('product');
 
         if ($this->filter === 'month') {
-            $query->whereMonth('production_date', now()->month);
+            $start = now()->startOfMonth();
+            $end = now()->endOfMonth();
         } else {
-            $query->whereBetween('production_date', [
-                now()->startOfWeek(Carbon::MONDAY),
-                now()->endOfWeek(Carbon::SUNDAY),
-            ]);
+            $start = now()->startOfWeek(Carbon::MONDAY);
+            $end = now()->endOfWeek(Carbon::SUNDAY);
         }
 
-        return $query->orderBy('production_date', 'desc')->get();
+        $query->where(function ($query) use ($start, $end) {
+            $query
+                ->whereBetween('production_date', [$start, $end])
+                ->orWhere(function ($query) use ($start, $end) {
+                    $query
+                        ->whereNull('production_date')
+                        ->whereBetween('created_at', [$start, $end]);
+                });
+        });
+
+        return $query
+            ->orderByRaw('COALESCE(production_date, created_at) DESC')
+            ->get();
     }
 
     public function getTotalWaste(): int
     {
         return $this->getProductions()
-            ->filter(fn($p) => $p->status_waste === 'over')
+            ->filter(fn ($production) => $production->status_waste === 'over')
             ->sum('selisih');
     }
 
     public function getTotalDeficit(): int
     {
         return $this->getProductions()
-            ->filter(fn($p) => $p->status_waste === 'deficit')
-            ->sum(fn($p) => abs($p->selisih));
+            ->filter(fn ($production) => $production->status_waste === 'deficit')
+            ->sum(fn ($production) => abs($production->selisih));
     }
 }

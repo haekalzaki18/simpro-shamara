@@ -5,8 +5,8 @@ namespace App\Filament\Resources\CashFlows;
 use App\Filament\Resources\CashFlows\Pages;
 use App\Models\CashFlow;
 use Filament\Forms;
-use Filament\Schemas\Schema; // Penawar error form
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Filament\Tables;
 
 class CashFlowResource extends Resource
@@ -25,7 +25,12 @@ class CashFlowResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return 'Keuangan';
+        return 'KEUANGAN';
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return 999;
     }
 
     public static function form(Schema $schema): Schema
@@ -46,12 +51,13 @@ class CashFlowResource extends Resource
                     ->required(),
 
                 Forms\Components\TextInput::make('keterangan')
-                    ->label('Keterangan (Contoh: Bayar Listrik / DP Roti)')
+                    ->label('Keterangan')
+                    ->placeholder('Contoh: Bayar listrik / DP catering')
                     ->required()
                     ->maxLength(255),
 
                 Forms\Components\TextInput::make('nominal')
-                    ->label('Nominal (Rp)')
+                    ->label('Nominal')
                     ->required()
                     ->numeric()
                     ->prefix('Rp'),
@@ -71,8 +77,8 @@ class CashFlowResource extends Resource
                     ->label('Jenis')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'Pemasukan' => 'success', // Warna Hijau
-                        'Pengeluaran' => 'danger', // Warna Merah
+                        'Pemasukan' => 'success',
+                        'Pengeluaran' => 'danger',
                         default => 'warning',
                     }),
 
@@ -80,13 +86,11 @@ class CashFlowResource extends Resource
                     ->label('Keterangan')
                     ->searchable(),
 
-                // Format Rupiah (Rp) manual yang 100% aman
                 Tables\Columns\TextColumn::make('nominal')
                     ->label('Nominal')
-                    ->formatStateUsing(fn ($state) => 'Rp ' . number_format($state, 0, ',', '.'))
+                    ->formatStateUsing(fn ($state) => 'Rp ' . number_format((float) $state, 0, ',', '.'))
                     ->sortable(),
 
-                // TOMBOL EDIT (VERSI TEKS AMAN ANTI-ERROR)
                 Tables\Columns\TextColumn::make('edit_data')
                     ->label('Aksi')
                     ->default('📝 Edit')
@@ -97,8 +101,8 @@ class CashFlowResource extends Resource
             ->filters([
                 //
             ])
-            ->actions([]) // KOSONGKAN AGAR TIDAK ERROR
-            ->bulkActions([]); // KOSONGKAN AGAR TIDAK ERROR
+            ->actions([])
+            ->bulkActions([]);
     }
 
     public static function getRelations(): array

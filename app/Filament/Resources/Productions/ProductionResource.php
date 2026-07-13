@@ -18,7 +18,17 @@ class ProductionResource extends Resource
 {
     protected static ?string $model = Production::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    protected static ?string $navigationLabel = 'Productions';
+
+    protected static ?string $modelLabel = 'Production';
+
+    protected static ?string $pluralModelLabel = 'Productions';
+
+    protected static string | \UnitEnum | null $navigationGroup = 'PRODUKSI';
+
+    protected static ?int $navigationSort = 1;
 
     public static function form(Schema $schema): Schema
     {

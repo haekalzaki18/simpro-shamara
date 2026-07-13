@@ -151,12 +151,15 @@ Route::get('/order/{order}/kirim-dapur', function (Order $order) {
             $product = $prepared['product'];
 
             $production = Production::create([
-                'order_id'         => $order->id,
-                'product_id'       => $product->id,
-                'quantity_product' => $item->jumlah_porsi,
-                'production_date'  => now(),
-                'status'           => 'dalam_proses',
-                'materials'        => json_encode(['ORDER_ID_' . $order->id]),
+             'order_id'          => $order->id,
+            'product_id'        => $product->id,
+             'quantity_product'  => $item->jumlah_porsi,
+            'target_porsi'      => $item->jumlah_porsi,
+            'realisasi_porsi'   => null,
+            'toleransi_persen'  => 0,
+            'production_date'   => now(),
+            'status'            => 'dalam_proses',
+            'materials'         => json_encode(['ORDER_ID_' . $order->id]),
             ]);
 
             $productionMaterials = [];

@@ -3,12 +3,13 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Production;
+use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
-use Illuminate\Support\Carbon;
 
 class ProductionBarChart extends ChartWidget
 {
     protected ?string $heading = 'PRODUCTION REPORT';
+
     protected int|string|array $columnSpan = 1;
 
     public ?string $filter = 'week';
@@ -29,15 +30,18 @@ class ProductionBarChart extends ChartWidget
     protected function getData(): array
     {
         if ($this->filter === 'month') {
-            $start = now()->startOfMonth();
-            $end = now()->endOfMonth();
+            $start = Carbon::now()->startOfMonth();
+            $end = Carbon::now()->endOfMonth();
+
             $days = collect();
-            for ($d = $start->copy(); $d->lte($end); $d->addDay()) {
-                $days->push($d->copy());
+
+            for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
+                $days->push($date->copy());
             }
         } else {
-            $start = now()->startOfWeek(Carbon::MONDAY);
-            $end = now()->endOfWeek(Carbon::SUNDAY);
+            $start = Carbon::now()->startOfWeek(Carbon::MONDAY);
+            $end = Carbon::now()->endOfWeek(Carbon::SUNDAY);
+
             $days = collect([
                 $start->copy(),
                 $start->copy()->addDay(),
@@ -49,17 +53,58 @@ class ProductionBarChart extends ChartWidget
             ]);
         }
 
-        $productions = Production::whereBetween('production_date', [$start, $end])->get();
+        $productions = Production::query()
+            ->where(function ($query) use ($start, $end) {
+                $query
+                    ->whereDate('production_date', '>=', $start->toDateString())
+                    ->whereDate('production_date', '<=', $end->toDateString());
+            })
+            ->orWhere(function ($query) use ($start, $end) {
+                $query
+                    ->whereNull('production_date')
+                    ->whereDate('created_at', '>=', $start->toDateString())
+                    ->whereDate('created_at', '<=', $end->toDateString());
+            })
+            ->get();
 
-        $labels = $days->map(fn($d) => $d->translatedFormat('D, d M'));
-        $targets = $days->map(fn($d) =>
-            $productions->where('production_date', $d->toDateString())
-                ->sum('target_dengan_toleransi')
-        );
-        $realisasi = $days->map(fn($d) =>
-            $productions->where('production_date', $d->toDateString())
-                ->sum('realisasi_porsi')
-        );
+        $labels = $days->map(fn ($day) => $day->translatedFormat('D, d M'));
+
+        $targets = $days->map(function ($day) use ($productions) {
+            return $productions
+                ->filter(function ($production) use ($day) {
+                    $date = $production->production_date
+                        ? Carbon::parse($production->production_date)->toDateString()
+                        : Carbon::parse($production->created_at)->toDateString();
+
+                    return $date === $day->toDateString();
+                })
+                ->sum(function ($production) {
+                    return (int) (
+                        $production->target_dengan_toleransi
+                        ?? $production->target_porsi
+                        ?? $production->jumlah_produk_jadi
+                        ?? 0
+                    );
+                });
+        });
+
+        $realisasi = $days->map(function ($day) use ($productions) {
+            return $productions
+                ->filter(function ($production) use ($day) {
+                    $date = $production->production_date
+                        ? Carbon::parse($production->production_date)->toDateString()
+                        : Carbon::parse($production->created_at)->toDateString();
+
+                    return $date === $day->toDateString();
+                })
+                ->sum(function ($production) {
+                    return (int) (
+                        $production->realisasi_porsi
+                        ?? $production->jumlah_produk_jadi
+                        ?? 0
+                    );
+                });
+        });
 
         return [
             'datasets' => [
@@ -94,7 +139,6 @@ class ProductionBarChart extends ChartWidget
     protected function getOptions(): array
     {
         return [
-            'onClick' => null,
             'plugins' => [
                 'legend' => [
                     'display' => true,
@@ -104,15 +148,26 @@ class ProductionBarChart extends ChartWidget
                         'padding' => 20,
                         'usePointStyle' => true,
                         'pointStyleWidth' => 10,
-                        'font' => ['size' => 12, 'family' => 'Lato'],
+                        'font' => [
+                            'size' => 12,
+                            'family' => 'Lato',
+                        ],
                     ],
                 ],
             ],
             'scales' => [
-                'x' => ['grid' => ['display' => false]],
-                'y' => ['beginAtZero' => true],
+                'x' => [
+                    'grid' => [
+                        'display' => false,
+                    ],
+                ],
+                'y' => [
+                    'beginAtZero' => true,
+                ],
             ],
-            'animation' => ['duration' => 800],
+            'animation' => [
+                'duration' => 800,
+            ],
             'barPercentage' => 0.65,
             'categoryPercentage' => 0.75,
         ];

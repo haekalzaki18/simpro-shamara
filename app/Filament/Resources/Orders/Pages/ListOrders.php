@@ -10,10 +10,26 @@ class ListOrders extends ListRecords
 {
     protected static string $resource = OrderResource::class;
 
+    public function getTitle(): string
+    {
+        return 'Pesanan / Orders';
+    }
+
+    public function getHeading(): string
+    {
+        return 'Pesanan / Orders';
+    }
+
+    public function getBreadcrumb(): string
+    {
+        return 'List';
+    }
+
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+                ->label('Tambah Pesanan'),
         ];
     }
 }
