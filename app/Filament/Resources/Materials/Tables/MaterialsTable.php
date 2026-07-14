@@ -12,54 +12,69 @@ class MaterialsTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->label('Nama Bahan')
+                    ->label('Nama Bahan Baku')
                     ->searchable()
                     ->sortable(),
 
                 TextColumn::make('unit')
                     ->label('Satuan')
-                    ->formatStateUsing(fn (?string $state): string => match ($state) {
-                        'kg' => 'KG',
-                        'satuan' => 'Satuan',
-                        'pack' => 'Pack',
-                        default => $state ?? '-',
-                    }),
+                    ->formatStateUsing(
+                        fn (?string $state): string => match ($state) {
+                            'kg' => 'kg',
+                            'liter' => 'liter',
+                            'satuan' => 'satuan',
+                            'pack' => 'pack',
+                            default => $state ?? '-',
+                        }
+                    ),
 
                 TextColumn::make('stock')
                     ->label('Stok Saat Ini')
-                    ->formatStateUsing(function ($state): string {
-                        $value = (float) $state;
-
-                        return floor($value) == $value
-                            ? number_format($value, 0, ',', '.')
-                            : rtrim(rtrim(number_format($value, 4, ',', '.'), '0'), ',');
-                    })
+                    ->formatStateUsing(
+                        fn ($state): string => number_format(
+                            (float) $state,
+                            2,
+                            ',',
+                            '.'
+                        )
+                    )
                     ->sortable()
-                    ->color(fn ($record): string => $record->stock <= $record->min_stock
-                        ? 'danger'
-                        : 'success')
-                    ->icon(fn ($record): string => $record->stock <= $record->min_stock
-                        ? 'heroicon-m-exclamation-triangle'
-                        : 'heroicon-m-check-circle')
-                    ->description(fn ($record): string => $record->stock <= $record->min_stock
-                        ? 'Segera Re-stock!'
-                        : 'Stok Aman'),
+                    ->color(
+                        fn ($record): string =>
+                            (float) $record->stock <= (float) $record->min_stock
+                                ? 'danger'
+                                : 'success'
+                    )
+                    ->icon(
+                        fn ($record): string =>
+                            (float) $record->stock <= (float) $record->min_stock
+                                ? 'heroicon-m-exclamation-triangle'
+                                : 'heroicon-m-check-circle'
+                    )
+                    ->description(
+                        fn ($record): string =>
+                            (float) $record->stock <= (float) $record->min_stock
+                                ? 'Segera restok!'
+                                : 'Stok Aman'
+                    ),
 
                 TextColumn::make('min_stock')
                     ->label('Batas Aman')
-                    ->formatStateUsing(function ($state): string {
-                        $value = (float) $state;
-
-                        return floor($value) == $value
-                            ? number_format($value, 0, ',', '.')
-                            : rtrim(rtrim(number_format($value, 4, ',', '.'), '0'), ',');
-                    })
+                    ->formatStateUsing(
+                        fn ($state): string => number_format(
+                            (float) $state,
+                            2,
+                            ',',
+                            '.'
+                        )
+                    )
+                    ->sortable()
                     ->badge()
                     ->color('gray'),
 
                 TextColumn::make('updated_at')
                     ->label('Terakhir Update')
-                    ->dateTime()
+                    ->dateTime('d M Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ]);

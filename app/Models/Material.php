@@ -9,25 +9,43 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Material extends Model
 {
     /**
-     * Membebaskan semua field agar bisa diisi mass-assignment.
+     * Membebaskan seluruh field agar dapat diisi
+     * menggunakan mass assignment.
      */
     protected $guarded = [];
 
     /**
-     * RELASI LAMA:
-     * Material bisa dimiliki oleh banyak Product.
-     * Relasi ini tetap dipertahankan agar fitur lama tidak error.
+     * Menjaga ketelitian nilai stok pada proses perhitungan.
+     *
+     * Tampilan angka menjadi dua desimal diatur pada
+     * tabel Filament, bukan melalui cast model.
+     */
+    protected function casts(): array
+    {
+        return [
+            'stock' => 'decimal:4',
+            'min_stock' => 'decimal:4',
+        ];
+    }
+
+    /**
+     * Relasi lama antara Material dan Product.
+     *
+     * Relasi ini sementara dipertahankan agar bagian lama
+     * yang masih menggunakan tabel material_product tidak error.
      */
     public function products(): BelongsToMany
     {
-        return $this->belongsToMany(Product::class, 'material_product')
+        return $this->belongsToMany(
+            Product::class,
+            'material_product'
+        )
             ->withPivot('quantity')
             ->withTimestamps();
     }
 
     /**
-     * RELASI LAMA:
-     * Digunakan oleh pivot MaterialProduct jika masih dipakai.
+     * Relasi dengan model pivot MaterialProduct.
      */
     public function materialProducts(): HasMany
     {
@@ -35,23 +53,23 @@ class Material extends Model
     }
 
     /**
-     * RELASI BARU:
-     * Material bisa digunakan oleh banyak Menu.
+     * Relasi final antara Material dan Menu.
      *
-     * Contoh:
-     * Material: Ayam Potong, Bawang Merah, Bawang Putih
-     * Menu: Ayam Bakar
+     * Kolom quantity pada tabel material_menu menyimpan
+     * jumlah bahan baku yang digunakan untuk satu porsi menu.
      */
     public function menus(): BelongsToMany
     {
-        return $this->belongsToMany(Menu::class, 'material_menu')
+        return $this->belongsToMany(
+            Menu::class,
+            'material_menu'
+        )
             ->withPivot('quantity')
             ->withTimestamps();
     }
 
     /**
-     * RELASI BARU:
-     * Digunakan jika nanti memakai Repeater Filament untuk bahan baku pada menu.
+     * Relasi dengan model pivot MaterialMenu.
      */
     public function materialMenus(): HasMany
     {

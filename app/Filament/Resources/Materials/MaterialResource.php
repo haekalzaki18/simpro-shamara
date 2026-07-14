@@ -20,7 +20,8 @@ class MaterialResource extends Resource
 {
     protected static ?string $model = Material::class;
 
-    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-archive-box';
+    protected static string | \BackedEnum | null $navigationIcon =
+        'heroicon-o-archive-box';
 
     protected static ?string $navigationLabel = 'Materials';
 
@@ -28,7 +29,8 @@ class MaterialResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Materials';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'MASTER DATA';
+    protected static string | \UnitEnum | null $navigationGroup =
+        'MASTER DATA';
 
     protected static ?int $navigationSort = 1;
 
@@ -78,11 +80,6 @@ class MaterialResource extends Resource
                                 'tray' => 'tray',
                                 'karung' => 'karung',
                                 'plastik' => 'plastik',
-
-                                'KG' => 'KG',
-                                'Satuan' => 'Satuan',
-                                'Pack' => 'Pack',
-                                'Liter' => 'Liter',
                             ])
                             ->searchable()
                             ->required(),
@@ -124,10 +121,26 @@ class MaterialResource extends Resource
 
                 TextColumn::make('stock')
                     ->label('Stok')
+                    ->formatStateUsing(
+                        fn ($state): string => number_format(
+                            (float) $state,
+                            2,
+                            ',',
+                            '.'
+                        )
+                    )
                     ->sortable(),
 
                 TextColumn::make('min_stock')
                     ->label('Batas Aman')
+                    ->formatStateUsing(
+                        fn ($state): string => number_format(
+                            (float) $state,
+                            2,
+                            ',',
+                            '.'
+                        )
+                    )
                     ->sortable(),
 
                 TextColumn::make('status_stock')
@@ -137,13 +150,17 @@ class MaterialResource extends Resource
                         $stock = (float) ($record->stock ?? 0);
                         $minStock = (float) ($record->min_stock ?? 0);
 
-                        return $stock <= $minStock ? 'Segera Re-stock' : 'Stok Aman';
+                        return $stock <= $minStock
+                            ? 'Segera Re-stock'
+                            : 'Stok Aman';
                     })
                     ->color(function (Material $record): string {
                         $stock = (float) ($record->stock ?? 0);
                         $minStock = (float) ($record->min_stock ?? 0);
 
-                        return $stock <= $minStock ? 'danger' : 'success';
+                        return $stock <= $minStock
+                            ? 'danger'
+                            : 'success';
                     }),
 
                 TextColumn::make('created_at')
