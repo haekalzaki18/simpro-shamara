@@ -1,4 +1,4 @@
-<x-filament-widgets::chart
+<x-filament-widgets::chart-widget
     :widget="$this"
     :chart-data="$this->getCachedData()"
 >
@@ -51,4 +51,4 @@
         </div>
     </x-filament::modal>
 
-</x-filament-widgets::chart>
+</x-filament-widgets::chart-widget>
